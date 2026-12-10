@@ -186,3 +186,5 @@ footer a { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .work-body > h4 { margin: 6px 0 -6px; font: 500 12px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .work-body > ul.plain { margin: 0; padding-left: 20px; max-width: 66ch; display: grid; gap: 4px; }
+.doors.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 720px) { .doors.two { grid-template-columns: 1fr; } }
