@@ -56,7 +56,8 @@
             <dt>Recognition</dt><dd>Gold Medal, IRIS National Fair 2026, Translational Medical Science category; qualified for Regeneron ISEF 2027</dd>
             <dt>Expert feedback</dt><dd>Clinical feedback from the Department of Speech-Language Pathology, AYJNISHD Mumbai; informal musical feedback from Dr B. Balasubrahmaniyan, Wesleyan University</dd>
           </dl>
-          <p>I built a web app that analyses a stammering teenager's speech, identifies their problem sounds, and prescribes Carnatic swara and rhythm exercises that target those sounds, at a tempo set from the speaker's own fluent rate. In a four-week pilot with 18 adolescents, the SwaraSync group improved more than the control group on clinician-rated stuttering severity (SSI-4, p = 0.022). Dysfluency and social anxiety also improved more, though these differences were not significant (p = 0.077 and p = 0.084).</p>
+          <p>Stammering affects roughly 1 in 100 people, reduces classroom participation and confidence during important developmental years, with limited access to speech therapy in many communities. A 2025 pilot study found that reciting Thiruppugazh, a phoneme-rich, rhythmic Carnatic composition, reduced stuttering severity in adolescents, but no personalised tool exists to deliver this kind of practice individually, and whether it adds measurable benefit alongside conventional therapy is unknown.</p>
+          <p>This project set out to answer that question by developing SwaraSync, a software application that combines a real-time acoustic dysfluency analyser with phoneme-targeted Carnatic swara (musical syllables) exercises in a tempo-calibrated recitation. The analyser scores short segments of a patient's own speech using pause ratio, silence duration, speech rate, jitter, and shimmer, each measured against the speaker's own calibrated baseline, and maps flagged phonemes to vocal exercises weighted by how severely each sound is affected.</p>
           <ul class="links">
             <li><a href="https://sudhirulz.github.io/SwaraSync/" target="_blank" rel="noopener">Live app</a></li>
             <li><a href="https://github.com/sudhirulz/SwaraSync" target="_blank" rel="noopener">GitHub repo</a></li>
@@ -97,10 +98,13 @@
           <h3>NeuroNudge: A Personalised AI Chatbot Intervention for Adolescent Moral Reasoning</h3>
           <dl class="facts">
             <dt>Domain</dt><dd>Cognitive neuroscience, behavioural psychology, human-AI interaction</dd>
-            <dt>Mentor</dt><dd>Amal Ashwin Jude, PhD researcher in neuroscience, IIT Kanpur</dd>
+            <dt>Mentor</dt><dd>Amal Ashwin Jude, PhD researcher in neuroscience, Indian Institute of Technology (IIT), Kanpur</dd>
             <dt>Recognition</dt><dd>Selected for presentation at ICYS 2027, Serbia, as part of the Team India delegation</dd>
           </dl>
-          <p>I designed a moral-judgement task in Python with synchronised EEG, eye-tracking and behavioural logging. After a ten-minute conversation with a personalised chatbot, adolescents made decisions faster and with more confidence, while their underlying moral judgements stayed the same. These changes were statistically significant.</p>
+          <p>Adolescents frequently face high-stakes moral dilemmas with limited experience. Lack of meaningful guidance is especially widespread in marginalised, working-class households. Although existing research correlates socioeconomic disadvantage with weaker moral reasoning, no tested solution has been verified to close this gap. NeuroNudge proposes using an AI chatbot moral guide to help adolescents gain confidence in handling moral dilemmas.</p>
+          <p>In this research, adolescents across India completed a 35-item moral-judgement questionnaire spanning seven moral frameworks. A corresponding prompt was then individually tailored to each participant's responses, exposing them to discussions concerning varied moral frameworks, especially the ones they had the most difficulty deciding upon in their pre-intervention questionnaire. The goal is to build confidence and reasoning skills, not to replace a teenager's moral compass or pre-existing moral guardians.</p>
+          <p>Twelve Indian high-school students (ages 12 to 19) completed a cross-sectional protocol: a pre-intervention questionnaire, a 10-minute personalised chatbot conversation, and a matched post-intervention questionnaire. Behavioural metrics, eye-tracking, and EEG were recorded simultaneously, making this one of the first studies to pair an AI-chatbot intervention with multimodal physiological measurement in adolescents.</p>
+          <p>The results are significant: reaction time nearly halved (7.26 s to 4.56 s, p &lt; 0.0001, d = 1.66) and low-confidence responses dropped from 12.1% to 2.5% (p &lt; 0.0001). Choice extremity remained stable; hence, the chatbot honed decision-making without forcing participants toward more extreme options. Gaze entropy showed a modest, non-significant decrease overall. EEG readings did not correlate significantly with reaction time. These findings support the potential for an AI moral guide to help develop dilemma-tackling skills in teenagers.</p>
           <ul class="links">
             <li><a href="https://youtu.be/tMTxPH-OX6Q" target="_blank" rel="noopener">Project video</a></li>
             <li class="pending">Paper and code links to follow</li>
@@ -160,7 +164,20 @@
             <dt>Domain</dt><dd>Logic, argumentation, machine learning, community and social impact</dd>
             <dt>Mentor</dt><dd>Dr Jon Hanke, Princeton University (AIMS Summer Camp)</dd>
           </dl>
-          <p>ClearThink is a student-led initiative I founded to teach people to spot logical fallacies and build sound arguments. It is built around Busted!, a free web app with a guide to 12 common fallacies, a quiz, and a scanner that checks writing sentence by sentence using a custom fine-tuned AI model. Through ClearThink workshops on fallacies, argument building and logic puzzles, I have worked with 250+ students.</p>
+          <h4>Detecting Logical Fallacies with Language Models</h4>
+          <p>I started this project as a debater. I wanted to understand fallacies more formally and test whether a language model could learn to recognise them.</p>
+          <h4>Fallacy detection</h4>
+          <p>I first fine-tuned RoBERTa to tell apart five fallacies: Hasty Generalization, Appeal to Nature, Texas Sharpshooter, No True Scotsman and Affirming the Consequent. I built the dataset myself, writing each example around the logical form of its fallacy. Untrained, the model scored 20%, which is chance for five classes. After fine-tuning it scored 100% on a small 50-example test set. That set is small and written in a similar style to the training data, so I treat it as a proof of concept.</p>
+          <h4>Circular reasoning in maths</h4>
+          <p>I applied the same approach to proofs, fine-tuning CodeBERT to separate valid proofs from circular ones, which assume what they set out to prove. The dataset is small, so this part is exploratory.</p>
+          <h4>Busted! (the app)</h4>
+          <p>I then built a web app on top of a larger 12-class model (11 fallacies plus "No Fallacy"). It splits a passage into sentences, flags likely fallacies and explains each one. It reaches 98.6% on templated test data, but it over-flags real news text, so it does not yet generalise.</p>
+          <h4>Next steps</h4>
+          <ul class="plain">
+            <li>Build a labelled test set of real text</li>
+            <li>Add confidence thresholds and passage context</li>
+            <li>Learn the linguistics and NLP needed for structure-aware detection</li>
+          </ul>
           <ul class="links">
             <li><a href="https://sudhirulz.github.io/ClearThink/" target="_blank" rel="noopener">ClearThink portal</a></li>
             <li><a href="https://sudhirulz.github.io/ClearThink/busted_fallacy_guide.html" target="_blank" rel="noopener">Busted! app</a></li>
