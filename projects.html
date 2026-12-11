@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Research Projects · Sudarshan Manikantan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Research projects by Sudarshan Manikantan: SwaraSync, NeuroNudge, logical fallacy detection, Baku linguistic landscape, Tanglish Comix, random matrices in bandit algorithms, ClearThink and LinguaQuest.">
+<meta name="description" content="Research projects by Sudarshan Manikantan: SwaraSync, NeuroNudge, logical fallacy detection, Baku linguistic landscape, Tanglish CoMix, random matrices in bandit algorithms, ClearThink and LinguaQuest.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232a4b8d'/%3E%3Ctext x='50' y='70' font-size='62' font-family='Georgia,serif' fill='%23fbfcfd' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,7 +107,7 @@
           <p>This research's design uses the structure-aware method of Jin et al. (2022) in the ETH Zurich paper, similarly comprising the training of LLMs on logical fallacies using variable templates. First, zero-shot testing on the original model. Second, training the LLM with arguments masked using Stanford CoreNLP and Sentence-BERT and paired with Natural Language Inference fallacy hypotheses. Three versions of Microsoft's DeBERTa model were fine-tuned on the exact same 120 arguments; however, training among these three models differed with respect to whether each hypothesis contained only the fallacy name, the name along with a symbolic template, or the name along with both symbolic and English templates.</p>
           <p>Fine-tuning raised accuracy on a 150-argument trap test that interchanged typical wording between fallacies from between 30.67% and 57.33% to between 90.67% and 94.00%. Template-trained models scored 93.33% to 94.00% against 90.67% to 92.67% for the name-only model, but this difference was not statistically significant (exact McNemar p &ge; 0.30). The templates changed the pattern of errors rather than their number: template-trained models were never misled by Appeal to Nature or No True Scotsman wording, but labelled half of the Appeal to Nature arguments that mentioned data or studies as Texas Sharpshooter. Without fine-tuning, adding symbolic templates lowered zero-shot accuracy from 53.33% to 24.44%.</p>
           <ul class="links">
-            <li class="pending">Research paper (PDF) to follow</li>
+            <li><a href="docs/fallacies/Variable-Template-Fallacy-Paper.pdf" target="_blank" rel="noopener">Research paper (PDF)</a></li>
           </ul>
         </div>
       </article>
@@ -136,11 +136,42 @@
 
       <article class="work" id="tanglish">
         <div class="work-side">
-          <span class="kind">corpus · code-mixing</span>
+          <span class="kind">pilot · NLP · code-mixing</span>
         </div>
         <div class="work-body">
-          <h3>Tanglish Comix</h3>
-          <p>Details to follow.</p>
+          <h3>Tanglish CoMix: Adapting Code-Mixing Models to Tamil-English</h3>
+          <dl class="facts">
+            <dt>Domain</dt><dd>Computational linguistics, code-mixing, natural language processing, sentiment analysis</dd>
+            <dt>Mentor</dt><dd>Supervised by Prof. Parameshwari Krishnamurthy, with PhD researcher Ayush Sahu</dd>
+            <dt>Organisation</dt><dd>Language Technologies Research Centre (LTRC), International Institute of Information Technology (IIIT), Hyderabad</dd>
+          </dl>
+          <h4>Research questions</h4>
+          <ul class="plain">
+            <li>Can training approaches built for other code-mixed languages be adapted to Tanglish (Tamil-English code-mixing)?</li>
+            <li>Can synthetic Tanglish datasets, created through In-Context Mixing, make up for the shortage of real data?</li>
+            <li>Is there a hidden structure in how two syntactically different languages merge, one that a model can learn and replicate?</li>
+          </ul>
+          <h4>Approach</h4>
+          <p>I began by collecting and curating Tanglish data, including transliterated Wikipedia text and real comment-section sentences, and organising it into pure-language and mixed Tanglish datasets. I then studied the CoMix framework (Arora et al., ACL Findings 2023), focusing on its Domain Knowledge-based Guided Attention (DKGA) and Weakly Supervised Generation (WSG) methods. Building on WSG, I designed bilingual word-replacement dictionaries based on parts of speech to generate synthetic Tanglish sentences.</p>
+          <p>Using these, I ran sentiment-analysis experiments in three settings: keyword-guided prompting, zero-shot classification, and in-context learning, with 15,000 balanced training sentences and 15 labelled Tanglish examples.</p>
+          <h4>Computational work</h4>
+          <ul class="plain">
+            <li>Python evaluation notebooks in Google Colab</li>
+            <li>Tanglish datasets collected and organised from existing GitHub repositories</li>
+            <li>Evaluation code for code-mixing metrics: tokens per sentence, code-mixing index and average entropy</li>
+            <li>Hugging Face models (mBERT, IndicBERT and CoMix-based approaches), compared on accuracy, evaluation loss and runtime</li>
+          </ul>
+          <h4>Findings</h4>
+          <ul class="plain">
+            <li>With keyword-guided prompts, mBERT reached 99.5% accuracy and the CoMix-based model reached 98.5%.</li>
+            <li>In zero-shot testing, both models showed a strong bias towards predicting positive sentiment.</li>
+            <li>With in-context learning, the CoMix-based model reached 50% accuracy on 20 unseen Tanglish sentences, well above the 33% chance level for three classes.</li>
+          </ul>
+          <h4>Key insights</h4>
+          <p>The most valuable lesson was how carefully results have to be questioned. The 99.5% score looked impressive at first, but the test sentences shared sentiment keywords with the prompts, so the model could have been matching words rather than understanding Tanglish. High accuracy only means something when the test contains no shortcuts from training.</p>
+          <p>I also came to see code-mixing as more than word substitution. Swapping words by part of speech can produce grammatical sentences, but real speakers switch languages based on context, region and conversational purpose. My background in the Linguistics Olympiad drew me to these grammatical and social sides of language, and they're what I'd most like to explore next.</p>
+          <h4>Status and next steps</h4>
+          <p>The project is at the pilot stage. Next steps include testing on larger and more natural Tanglish datasets, running more controlled model comparisons, and evaluating ComixBERT, ComixBART and IndicBART.</p>
         </div>
       </article>
 
