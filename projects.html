@@ -39,7 +39,7 @@
 
     <section class="group" id="research" aria-labelledby="research-h">
       <span id="projects"></span>
-      <header><h2 id="research-h">Research Projects</h2><span class="label">8 projects</span></header>
+      <header><h2 id="research-h">Research Projects</h2><span class="label">7 projects</span></header>
 
       <article class="work" id="swarasync">
         <div class="work-side">
@@ -95,20 +95,41 @@
 
       <article class="work" id="fallacies">
         <div class="work-side">
-          <span class="kind">research paper · NLP</span>
+          <span class="kind">research paper · NLP · app</span>
         </div>
         <div class="work-body">
-          <h3>Structure-Aware Variable Templates for Detecting Three Understudied Logical Fallacies</h3>
+          <h3 id="clearthink">ClearThink: Logical Fallacy Detection Research and the Busted! App</h3>
           <dl class="facts">
             <dt>Domain</dt><dd>Natural language processing, logic and argumentation, machine learning (language model fine-tuning), natural language inference</dd>
             <dt>Mentor</dt><dd>Dr Jon Hanke, Princeton University</dd>
             <dt>Organisation</dt><dd><a href="https://www.aimssummerschool.org/" target="_blank" rel="noopener">AIMS Summer Camp</a></dd>
+            <dt>Status</dt><dd>Research paper written under mentorship, in preparation for publication</dd>
           </dl>
+          <h4>Research paper: Structure-Aware Variable Templates for Detecting Three Understudied Logical Fallacies</h4>
           <p>This study tests the efficacy of variable templates, equivalent and generalizable forms of fallacies using variables and logical quantifiers, in improving the training of a language model (DeBERTa, Microsoft) for the detection of three specific fallacies absent from earlier benchmark work: Appeal to Nature, No True Scotsman and Texas Sharpshooter.</p>
           <p>This research's design uses the structure-aware method of Jin et al. (2022) in the ETH Zurich paper, similarly comprising the training of LLMs on logical fallacies using variable templates. First, zero-shot testing on the original model. Second, training the LLM with arguments masked using Stanford CoreNLP and Sentence-BERT and paired with Natural Language Inference fallacy hypotheses. Three versions of Microsoft's DeBERTa model were fine-tuned on the exact same 120 arguments; however, training among these three models differed with respect to whether each hypothesis contained only the fallacy name, the name along with a symbolic template, or the name along with both symbolic and English templates.</p>
           <p>Fine-tuning raised accuracy on a 150-argument trap test that interchanged typical wording between fallacies from between 30.67% and 57.33% to between 90.67% and 94.00%. Template-trained models scored 93.33% to 94.00% against 90.67% to 92.67% for the name-only model, but this difference was not statistically significant (exact McNemar p &ge; 0.30). The templates changed the pattern of errors rather than their number: template-trained models were never misled by Appeal to Nature or No True Scotsman wording, but labelled half of the Appeal to Nature arguments that mentioned data or studies as Texas Sharpshooter. Without fine-tuning, adding symbolic templates lowered zero-shot accuracy from 53.33% to 24.44%.</p>
+          <h4>How Busted! was built</h4>
+          <p>I started this project as a debater. I wanted to understand fallacies more formally and test whether a language model could learn to recognise them.</p>
+          <h4>Fallacy detection</h4>
+          <p>I first fine-tuned RoBERTa to tell apart five fallacies: Hasty Generalization, Appeal to Nature, Texas Sharpshooter, No True Scotsman and Affirming the Consequent. I built the dataset myself, writing each example around the logical form of its fallacy. Untrained, the model scored 20%, which is chance for five classes. After fine-tuning it scored 100% on a small 50-example test set. That set is small and written in a similar style to the training data, so I treat it as a proof of concept.</p>
+          <h4>Circular reasoning in maths</h4>
+          <p>I applied the same approach to proofs, fine-tuning CodeBERT to separate valid proofs from circular ones, which assume what they set out to prove. The dataset is small, so this part is exploratory.</p>
+          <h4>Busted! (the app)</h4>
+          <p>I then built a web app on top of a larger 12-class model (11 fallacies plus "No Fallacy"). It splits a passage into sentences, flags likely fallacies and explains each one. It reaches 98.6% on templated test data, but it over-flags real news text, so it does not yet generalise.</p>
+          <h4>Next steps</h4>
+          <ul class="plain">
+            <li>Build a labelled test set of real text</li>
+            <li>Add confidence thresholds and passage context</li>
+            <li>Learn the linguistics and NLP needed for structure-aware detection</li>
+          </ul>
+          <h4>ClearThink Initiative (community)</h4>
+          <p>Alongside the research, I run the ClearThink Initiative, which conducts webinars and workshops on logical fallacies, argument building and logic for students learning to debate and for students from low-resource schools that do not teach logic. Between December 2025 and December 2026, sessions took place at NextGen Debaters (60+ participants), DAIS (45 participants), the Angel Xpress centre (students in Grade 9 and above) and RA Foundation (high school students). It has reached 250+ students so far.</p>
           <ul class="links">
             <li><a href="docs/fallacies/Variable-Template-Fallacy-Paper.pdf" target="_blank" rel="noopener">Research paper (PDF)</a></li>
+            <li><a href="https://sudhirulz.github.io/ClearThink/busted_fallacy_guide.html" target="_blank" rel="noopener">Busted! app</a></li>
+            <li><a href="https://sudhirulz.github.io/ClearThink/" target="_blank" rel="noopener">ClearThink portal</a></li>
+            <li><a href="https://github.com/sudhirulz/ClearThink" target="_blank" rel="noopener">GitHub repo</a></li>
           </ul>
         </div>
       </article>
@@ -198,40 +219,6 @@
           <ul class="links">
             <li><a href="https://arxiv.org/abs/2609.30321" target="_blank" rel="noopener">arXiv:2609.30321</a></li>
             <li><a href="https://youtu.be/K_kVsMs38w4" target="_blank" rel="noopener">Project video</a></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="work" id="clearthink">
-        <div class="work-side">
-          <span class="kind">social impact · community initiative</span>
-        </div>
-        <div class="work-body">
-          <h3>ClearThink and Busted!: Detect Logical Fallacies and Build Better Arguments</h3>
-          <dl class="facts">
-            <dt>Domain</dt><dd>Logic, argumentation, machine learning, community and social impact</dd>
-            <dt>Mentor</dt><dd>Self-initiated</dd>
-            <dt>Reach</dt><dd>250+ students through ClearThink workshops</dd>
-          </dl>
-          <p>ClearThink is a student-led initiative I founded to teach people to spot logical fallacies and build sound arguments. It is built around Busted!, a free web app with a guide to 12 common fallacies, a quiz, and a scanner that checks writing sentence by sentence using a custom fine-tuned AI model. Through ClearThink workshops on fallacies, argument building and logic puzzles, I have worked with 250+ students.</p>
-          <h4>How Busted! was built</h4>
-          <p>I started this project as a debater. I wanted to understand fallacies more formally and test whether a language model could learn to recognise them.</p>
-          <h4>Fallacy detection</h4>
-          <p>I first fine-tuned RoBERTa to tell apart five fallacies: Hasty Generalization, Appeal to Nature, Texas Sharpshooter, No True Scotsman and Affirming the Consequent. I built the dataset myself, writing each example around the logical form of its fallacy. Untrained, the model scored 20%, which is chance for five classes. After fine-tuning it scored 100% on a small 50-example test set. That set is small and written in a similar style to the training data, so I treat it as a proof of concept.</p>
-          <h4>Circular reasoning in maths</h4>
-          <p>I applied the same approach to proofs, fine-tuning CodeBERT to separate valid proofs from circular ones, which assume what they set out to prove. The dataset is small, so this part is exploratory.</p>
-          <h4>Busted! (the app)</h4>
-          <p>I then built a web app on top of a larger 12-class model (11 fallacies plus "No Fallacy"). It splits a passage into sentences, flags likely fallacies and explains each one. It reaches 98.6% on templated test data, but it over-flags real news text, so it does not yet generalise.</p>
-          <h4>Next steps</h4>
-          <ul class="plain">
-            <li>Build a labelled test set of real text</li>
-            <li>Add confidence thresholds and passage context</li>
-            <li>Learn the linguistics and NLP needed for structure-aware detection</li>
-          </ul>
-          <ul class="links">
-            <li><a href="https://sudhirulz.github.io/ClearThink/" target="_blank" rel="noopener">ClearThink portal</a></li>
-            <li><a href="https://sudhirulz.github.io/ClearThink/busted_fallacy_guide.html" target="_blank" rel="noopener">Busted! app</a></li>
-            <li><a href="https://github.com/sudhirulz/ClearThink" target="_blank" rel="noopener">GitHub repo</a></li>
           </ul>
         </div>
       </article>
