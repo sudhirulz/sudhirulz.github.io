@@ -4,7 +4,7 @@
     modal.hidden = true;
     document.body.classList.remove("vmodal-open");
   }
-  function open(id, title) {
+  function open(id, title, start) {
     var modal = document.getElementById("vmodal");
     if (!modal) {
       modal = document.createElement("div");
@@ -22,7 +22,7 @@
       });
     }
     var frame = document.createElement("iframe");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0" + (start ? "&start=" + encodeURIComponent(start) : "");
     frame.title = title || "Video";
     frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     frame.allowFullscreen = true;
@@ -35,6 +35,6 @@
     var a = e.target.closest("a.vthumb");
     if (!a) return;
     e.preventDefault();
-    open(a.getAttribute("data-video"), a.getAttribute("data-title"));
+    open(a.getAttribute("data-video"), a.getAttribute("data-title"), a.getAttribute("data-start"));
   });
 })();
